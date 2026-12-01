@@ -1375,7 +1375,7 @@ window.doSearch=()=>{
   if(sfFilter!=='terms'){
     const rows=LAWS.filter(r=>!q||(r[0]||'').toLowerCase().includes(q)||(r[1]||'').toLowerCase().includes(q)||(r[2]||'').toLowerCase().includes(q)||(r[3]||'').toLowerCase().includes(q));
     total+=rows.length;
-    if(rows.length){html+=`<div class="sub-lbl">Laws (${rows.length})</div><div class="tbl-wrap"><table><thead><tr><th style="width:130px">Provision</th><th>Title / Key Points</th><th style="width:120px">Notes</th></tr></thead><tbody>`;
+    if(rows.length){html+=`<div class="sub-lbl">Laws (${rows.length})</div><div class="tbl-wrap"><table><thead><tr><th style="width:120px">Provision</th><th>Title / Key Points</th><th style="width:100px">Notes</th></tr></thead><tbody>`;
       rows.forEach((r,ri)=>{
         const related=(r[3]||'').trim();
         const relItems=related?related.split(';').map(s=>s.trim()).filter(Boolean):[];
@@ -1395,7 +1395,7 @@ window.doSearch=()=>{
   if(sfFilter!=='laws'){
     const rows=TERMS.filter(r=>!q||(r[0]||'').toLowerCase().includes(q)||(r[1]||'').toLowerCase().includes(q)||(r[2]||'').toLowerCase().includes(q));
     total+=rows.length;
-    if(rows.length){html+=`<div class="sub-lbl" style="margin-top:${sfFilter==='all'?'14px':'0'}">Terms (${rows.length})</div><div class="tbl-wrap"><table><thead><tr><th style="width:140px">Term</th><th>Definition</th><th style="width:120px">Remarks</th></tr></thead><tbody>`;
+    if(rows.length){html+=`<div class="sub-lbl" style="margin-top:${sfFilter==='all'?'14px':'0'}">Terms (${rows.length})</div><div class="tbl-wrap"><table><thead><tr><th style="width:120px">Term</th><th>Definition</th><th style="width:100px">Remarks</th></tr></thead><tbody>`;
       rows.forEach(r=>{html+=`<tr><td><span class="badge">${hl(r[0]||'',q)}</span></td><td>${hl(r[1]||'',q)}</td><td style="font-size:11.5px;color:var(--text-2);">${hl(r[2]||'',q)}</td></tr>`;});
       html+='</tbody></table></div>';}
   }
